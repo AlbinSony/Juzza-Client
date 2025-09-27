@@ -1,0 +1,38 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+export default function SearchBox({ className,type }) {
+
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+
+  return (
+    <>
+      <div
+        className={`w-full h-full flex items-center  border border-qgray-border bg-white ${
+          className || ""
+        }`}
+      >
+        <div className="flex-1 bg-red-500 h-full">
+          <form action="#" className="h-full">
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search Products"
+              onChange={(e)=> setQuery(e.target.value)}
+            />
+          </form>
+        </div>
+        <div className="w-[1px] h-[22px] bg-qgray-border"></div>
+        
+        <button
+          onClick={()=> navigate(`/shop?q=${query}`)}
+          className={` w-[93px] h-full text-sm font-600  ${type===3?'bg-qh3-blue text-white':'search-btn'}`}
+          type="button"
+        >
+          Search
+        </button>
+      </div>
+    </>
+  );
+}
